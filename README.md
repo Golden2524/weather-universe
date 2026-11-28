@@ -8,6 +8,16 @@ Weather Universe is a full-stack weather dashboard that turns a forecast into a 
 | **API health** | [weather-universe.onrender.com/health](https://weather-universe.onrender.com/health) |
 | **API readiness** | [weather-universe.onrender.com/health/ready](https://weather-universe.onrender.com/health/ready) |
 
+## Portfolio preview
+
+Weather Universe is a location-aware forecast dashboard with condition-responsive visuals and practical planning tools. These portfolio captures use deterministic Abuja weather fixtures so both rain and sunshine presentations can be reviewed consistently.
+
+![Weather Universe dashboard showing rain-responsive Abuja conditions and high rain risk](docs/assets/portfolio/weather-universe-rain-overview.png)
+
+More views: [rain dashboard](docs/assets/portfolio/weather-universe-rain-desktop.png) · [sunny dashboard](docs/assets/portfolio/weather-universe-sunny-desktop.png) · [mobile layout](docs/assets/portfolio/weather-universe-rain-mobile.png)
+
+Read the [portfolio case study and LinkedIn draft](docs/portfolio/CASE-STUDY.md). Recreate the screenshots locally with `pnpm portfolio:screenshots`.
+
 ## What it does
 
 - Shows current conditions, a 12-hour forecast, and a 7-day forecast.
