@@ -4,19 +4,34 @@ interface IntelligenceCardProps {
   label: string
   score: number
   description: string
+  interpretation?: "quality" | "risk"
 }
 
 export function IntelligenceCard({
   label,
   score,
-  description
+  description,
+  interpretation = "quality"
 }: IntelligenceCardProps) {
-  const status =
-    score >= 75
+  const isRisk = interpretation === "risk"
+  const status = isRisk
+    ? score >= 60
+      ? "High Risk"
+      : score >= 30
+        ? "Moderate Risk"
+        : "Low Risk"
+    : score >= 75
       ? "Excellent"
       : score >= 50
         ? "Moderate"
         : "Challenging"
+  const statusColor = isRisk
+    ? score >= 60
+      ? "text-rose-200"
+      : score >= 30
+        ? "text-amber-200"
+        : "text-emerald-200"
+    : "text-blue-300"
 
   return (
     <Card className="p-5 sm:p-6">
@@ -29,7 +44,7 @@ export function IntelligenceCard({
           {score}<span className="sr-only"> out of 100</span>
         </p>
 
-        <p className="pb-2 text-sm text-blue-300">
+        <p className={`pb-2 text-sm ${statusColor}`}>
           {status}
         </p>
       </div>

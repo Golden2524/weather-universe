@@ -439,19 +439,14 @@ export default function Home() {
                   <IntelligenceCard
                     label="Outdoor"
                     score={insights.scores.outdoor}
-                    description={
-                      insights.highlights[1] ??
-                      "Outdoor conditions are being analyzed."
-                    }
+                    description="This score combines comfort, rain risk, and wind to rate outdoor conditions."
                   />
 
                   <IntelligenceCard
                     label="Rain Risk"
                     score={insights.scores.rainRisk}
-                    description={
-                      insights.highlights[2] ??
-                      "Rain conditions are being analyzed."
-                    }
+                    interpretation="risk"
+                    description={insights.highlights.find((highlight) => /rain|umbrella/i.test(highlight)) ?? "Rain probability and current precipitation determine this risk score."}
                   />
                 </div>
               </section>
