@@ -1,12 +1,14 @@
 /* Capture portfolio screenshots with stable, representative forecast fixtures.
  * Run from the repository root with: pnpm portfolio:screenshots
  */
-const { spawn } = require("node:child_process")
-const { setTimeout: delay } = require("node:timers/promises")
-const { chromium } = require("@playwright/test")
-const path = require("node:path")
-const fs = require("node:fs/promises")
+import { spawn } from "node:child_process"
+import { setTimeout as delay } from "node:timers/promises"
+import { chromium } from "@playwright/test"
+import path from "node:path"
+import fs from "node:fs/promises"
+import { fileURLToPath } from "node:url"
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, "../../..")
 const webDir = path.join(root, "apps/web")
 const outputDir = path.join(root, "docs/assets/portfolio")

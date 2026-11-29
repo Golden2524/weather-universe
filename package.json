@@ -12,7 +12,7 @@
     "test:e2e": "pnpm --filter web test:e2e",
     "test:e2e:live": "pnpm --filter web test:e2e:live",
     "smoke:prod": "pnpm --filter @weather-universe/api smoke:prod",
-    "portfolio:screenshots": "pnpm --filter web exec node scripts/capture-portfolio.cjs"
+    "portfolio:screenshots": "pnpm --filter web exec node scripts/capture-portfolio.mjs"
   },
   "devDependencies": {
     "turbo": "^2.10.10",
