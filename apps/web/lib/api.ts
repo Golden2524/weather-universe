@@ -1,5 +1,12 @@
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim()
+const isLocalApiUrl = Boolean(
+  configuredApiUrl && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/i.test(configuredApiUrl)
+)
+const API_URL = (
+  process.env.NODE_ENV === "production" && (!configuredApiUrl || isLocalApiUrl)
+    ? "https://weather-universe.onrender.com"
+    : configuredApiUrl || "http://localhost:4000"
+).replace(/\/+$/, "")
 
 const GET_TIMEOUT_MS = 20_000
 const RETRYABLE_HTTP_STATUSES = new Set([429, 500, 502, 503, 504])
